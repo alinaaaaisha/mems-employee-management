@@ -1,0 +1,19 @@
+{% extends "index.html" %}
+
+{% block content %}
+    <h1>MC Claims</h1>
+    <form method="post">
+        <label for="employee_id">Employee ID:</label>
+        <input type="text" id="employee_id" name="employee_id"><br><br>
+        <label for="claim_type">Claim Type:</label>
+        <input type="text" id="claim_type" name="claim_type"><br><br>
+        <label for="claim_date">Claim Date:</label>
+        <input type="date" id="claim_date" name="claim_date"><br><br>
+        <input type="submit" value="Submit">
+    </form>
+    <ul>
+        {% for mc_claim in mc_claims %}
+            <li>{{ mc_claim.employee_id }} - {{ mc_claim.claim_type }} - {{ mc_claim.claim_date }}</li>
+        {% endfor %}
+    </ul>
+{% endblock %}

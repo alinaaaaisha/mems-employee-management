@@ -1,0 +1,19 @@
+# Real server settings (use config.example.php as the template)
+config.php
+.env
+
+# Uploaded files (profile photos, receipts, medical certificates)
+uploads/medical/*
+uploads/profiles/*
+uploads/receipts/*
+!uploads/*/.gitkeep
+
+# Logs and database backups
+*.log
+*.sql.bak
+*.zip
+
+# System / editor files
+.DS_Store
+Thumbs.db
+.vscode/

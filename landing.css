@@ -1,0 +1,274 @@
+/* =====================================================================
+   MEMS landing page
+   ---------------------------------------------------------------------
+   Loaded only by index.php. Kept separate from style.css because the
+   landing page is the one screen with no sidebar, no top bar and no
+   session, so none of the app shell rules apply to it.
+   ===================================================================== */
+
+:root {
+    --lp-violet:      #6c5ce7;
+    --lp-violet-dark: #5546c9;
+    --lp-ink:         #1b2340;
+    --lp-muted:       #6b7391;
+    --lp-line:        #e8e7f6;
+    --lp-card:        #ffffff;
+}
+
+.landing-body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Plus Jakarta Sans', -apple-system, 'Segoe UI', sans-serif;
+    color: var(--lp-ink);
+    /* Soft wash so the white card has something to sit on */
+    background:
+        radial-gradient(760px 520px at 12% 8%,  #ffe9d9 0%, transparent 58%),
+        radial-gradient(720px 560px at 88% 18%, #e5dcff 0%, transparent 60%),
+        radial-gradient(900px 640px at 70% 96%, #d9e4ff 0%, transparent 62%),
+        #f3f1fb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2.5rem 1.5rem;
+}
+
+.landing-stage { width: 100%; max-width: 1240px; }
+
+.landing-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    background: var(--lp-card);
+    border-radius: 26px;
+    overflow: hidden;
+    box-shadow: 0 30px 80px rgba(36, 32, 84, .14);
+}
+
+/* ---------------------------------------------------------------------
+   Left: the message
+   --------------------------------------------------------------------- */
+.landing-copy { padding: 3.4rem 3.2rem; }
+
+.landing-logo {
+    display: block;
+    max-width: 265px;
+    max-height: 62px;
+    height: auto;
+    margin-bottom: 2.4rem;
+}
+.landing-logo-text {
+    font-size: 1.3rem;
+    font-weight: 800;
+    letter-spacing: -.01em;
+    margin-bottom: 2.4rem;
+}
+
+.landing-eyebrow {
+    margin: 0 0 .9rem;
+    font-size: .76rem;
+    font-weight: 800;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--lp-violet);
+}
+
+.landing-title {
+    margin: 0 0 1.1rem;
+    font-size: 3.2rem;                          /* fallback first */
+    font-size: clamp(2.6rem, 4.4vw, 3.5rem);   /* browsers that support it */
+    font-weight: 800;
+    line-height: 1.06;
+    letter-spacing: -.035em;
+    color: var(--lp-ink);
+}
+
+.landing-sub {
+    margin: 0 0 2rem;
+    max-width: 44ch;
+    font-size: 1.02rem;
+    line-height: 1.65;
+    color: var(--lp-muted);
+}
+
+.landing-actions {
+    display: flex;
+    gap: .7rem;
+    flex-wrap: wrap;
+    margin-bottom: 2.2rem;
+}
+.landing-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: .55rem;
+    padding: .95rem 1.7rem;
+    border-radius: 12px;
+    background: var(--lp-violet);
+    color: #fff;
+    font-size: .95rem;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 10px 26px rgba(108, 92, 231, .32);
+    transition: transform .14s ease, background .18s ease;
+}
+.landing-btn:hover { background: var(--lp-violet-dark); transform: translateY(-1px); }
+.landing-btn.ghost {
+    background: #fff;
+    color: var(--lp-ink);
+    border: 1px solid var(--lp-line);
+    box-shadow: none;
+}
+.landing-btn.ghost:hover { background: #f7f6fd; }
+
+.landing-points {
+    list-style: none;
+    margin: 0 0 2.4rem;
+    padding: 0;
+    display: grid;
+    gap: .7rem;
+}
+.landing-points li {
+    display: flex;
+    align-items: center;
+    gap: .7rem;
+    font-size: .88rem;
+    color: var(--lp-muted);
+}
+.landing-points i {
+    width: 30px;
+    height: 30px;
+    flex: 0 0 30px;
+    display: grid;
+    place-items: center;
+    border-radius: 9px;
+    background: #f1efff;
+    color: var(--lp-violet);
+    font-size: .78rem;
+}
+
+.landing-copyright {
+    margin: 0;
+    font-size: .76rem;
+    color: #9aa0b8;
+}
+
+/* ---------------------------------------------------------------------
+   Right: the showcase
+   --------------------------------------------------------------------- */
+.landing-visual {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2.6rem;
+    background:
+        radial-gradient(520px 420px at 60% 20%, #efeaff 0%, transparent 70%),
+        linear-gradient(150deg, #f7f5ff, #eef3ff);
+    border-left: 1px solid var(--lp-line);
+}
+.landing-visual img {
+    width: 100%;
+    height: auto;
+    border-radius: 16px;
+    box-shadow: 0 22px 60px rgba(36, 32, 84, .2);
+}
+
+/* A drawn stand-in, so the page looks finished before a real
+   screenshot is dropped in */
+.landing-visual-placeholder {
+    width: 100%;
+    background: #1e2438;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 22px 60px rgba(36, 32, 84, .22);
+}
+.lv-chrome {
+    display: flex;
+    gap: 6px;
+    padding: 11px 14px;
+    background: #161b2c;
+}
+.lv-chrome span { width: 9px; height: 9px; border-radius: 50%; background: #3a4159; }
+.lv-body { display: flex; height: 300px; }
+.lv-rail { width: 62px; background: #262d45; }
+.lv-main { flex: 1; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.lv-bar { height: 26px; border-radius: 999px; background: #2c3450; }
+.lv-tiles { display: flex; gap: 10px; }
+.lv-tiles i { flex: 1; height: 56px; border-radius: 10px; background: #2c3450; }
+.lv-block { height: 62px; border-radius: 10px; background: #262d45; }
+.lv-block.short { height: 40px; width: 70%; }
+.lv-note {
+    margin: 0;
+    padding: .7rem .9rem;
+    background: #161b2c;
+    color: #8d95b5;
+    font-size: .7rem;
+    line-height: 1.5;
+    text-align: center;
+}
+.lv-note code {
+    background: rgba(255, 255, 255, .1);
+    padding: .05rem .3rem;
+    border-radius: 4px;
+}
+
+/* ---------------------------------------------------------------------
+   Narrow screens: stack, visual first is distracting so it goes last
+   --------------------------------------------------------------------- */
+@media (max-width: 960px) {
+    .landing-card { grid-template-columns: 1fr; }
+    .landing-copy { padding: 2.4rem 1.8rem; }
+    .landing-visual { border-left: none; border-top: 1px solid var(--lp-line); padding: 1.8rem; }
+    .lv-body { height: 220px; }
+}
+@media (max-width: 520px) {
+    .landing-body { padding: 1.2rem .9rem; }
+    .landing-card { border-radius: 20px; }
+    .landing-actions .landing-btn { width: 100%; justify-content: center; }
+}
+
+/* =====================================================================
+   Landing page motion
+   ---------------------------------------------------------------------
+   The landing card leaves toward the left as the login page arrives
+   from the right, so the two pages feel like one movement even though
+   they are separate requests.
+   ===================================================================== */
+@keyframes lpEnter {
+    from { opacity: 0; transform: translateY(18px) scale(.985); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+.landing-card { animation: lpEnter .5s cubic-bezier(.22, .68, .36, 1) both; }
+
+.landing-copy > *  { animation: lpEnter .42s ease both; }
+.landing-copy > *:nth-child(1) { animation-delay: .10s; }
+.landing-copy > *:nth-child(2) { animation-delay: .16s; }
+.landing-copy > *:nth-child(3) { animation-delay: .22s; }
+.landing-copy > *:nth-child(4) { animation-delay: .28s; }
+.landing-copy > *:nth-child(5) { animation-delay: .34s; }
+.landing-copy > *:nth-child(6) { animation-delay: .40s; }
+.landing-copy > *:nth-child(7) { animation-delay: .46s; }
+
+/* Exit, played just before the browser follows the link */
+body.lp-leaving .landing-card {
+    opacity: 0;
+    transform: translateX(-46px) scale(.99);
+    transition: opacity .26s ease, transform .26s cubic-bezier(.4, 0, .9, .4);
+}
+
+.landing-btn.is-busy { pointer-events: none; }
+.landing-btn .spin {
+    display: inline-block;
+    width: 15px;
+    height: 15px;
+    border: 2px solid rgba(255, 255, 255, .4);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: lpSpin .65s linear infinite;
+}
+@keyframes lpSpin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+    .landing-card,
+    .landing-copy > * { animation: none !important; opacity: 1 !important; transform: none !important; }
+    body.lp-leaving .landing-card { transition: none; opacity: 1; transform: none; }
+}

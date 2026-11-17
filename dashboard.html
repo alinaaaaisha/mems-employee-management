@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <div class="dashboard">
+        <!-- header -->
+        <div class="dash-header">
+            <div>
+                <h2>Dashboard</h2>
+                <span class="greeting" id="dashUserGreeting">Hello, User</span>
+            </div>
+            <div class="dash-actions">
+                <span class="role-badge" id="roleBadge">
+                    <i class="fas fa-user-tie"></i> <span id="roleLabel">Staff</span>
+                </span>
+                <a href="login.html" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Log out</a>
+            </div>
+        </div>
+
+        <!-- stats -->
+        <div class="dash-grid">
+            <div class="stat-card"><div class="label">Tasks</div><div class="value">24</div><div class="sub">+3 this week</div></div>
+            <div class="stat-card"><div class="label">Projects</div><div class="value">8</div><div class="sub">2 in review</div></div>
+            <div class="stat-card"><div class="label">Messages</div><div class="value">12</div><div class="sub">4 unread</div></div>
+        </div>
+
+        <!-- staff section -->
+        <div id="staffSection" class="staff-only">
+            <i class="fas fa-user-check"></i> Staff view · your personal tasks &amp; schedule
+        </div>
+
+        <!-- admin section -->
+        <div id="adminSection" class="admin-extra hidden">
+            <h4><i class="fas fa-user-shield"></i> Admin control panel</h4>
+            <ul>
+                <li><i class="fas fa-users"></i> 18 active users</li>
+                <li><i class="fas fa-gear"></i> System settings</li>
+                <li><i class="fas fa-chart-simple"></i> Analytics</li>
+                <li><i class="fas fa-database"></i> Backup</li>
+            </ul>
+        </div>
+
+        <hr />
+        <div class="dash-footer">
+            <span><i class="far fa-calendar-alt"></i> Today: July 29, 2026</span>
+            <span><i class="far fa-clock"></i> 10:42 AM</span>
+        </div>
+    </div>
+
+    <script>
+        // read role from URL (simulate login/register)
+        const urlParams = new URLSearchParams(window.location.search);
+        const role = urlParams.get('role') || 'staff';
+        const name = urlParams.get('fullname') || urlParams.get('email') || 'User';
+
+        // update UI
+        document.getElementById('dashUserGreeting').textContent = `Hello, ${name}`;
+        const roleLabel = document.getElementById('roleLabel');
+        const roleBadge = document.getElementById('roleBadge');
+        const staffSection = document.getElementById('staffSection');
+        const adminSection = document.getElementById('adminSection');
+
+        if (role === 'admin') {
+            roleLabel.textContent = 'Admin';
+            roleBadge.classList.add('admin-badge');
+            staffSection.classList.add('hidden');
+            adminSection.classList.remove('hidden');
+        } else {
+            roleLabel.textContent = 'Staff';
+            roleBadge.classList.remove('admin-badge');
+            staffSection.classList.remove('hidden');
+            adminSection.classList.add('hidden');
+        }
+    </script>
+</body>
+</html>

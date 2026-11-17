@@ -1,0 +1,48 @@
+
+/* ============================================================
+   MEMS UI POLISH
+   Shared visual language for Memos, Claims and Approval Details
+   ============================================================ */
+:root{
+    --ui-bg:#f6f8fc;
+    --ui-card:#ffffff;
+    --ui-line:#e8ebf2;
+    --ui-text:#242a39;
+    --ui-muted:#8d95a6;
+    --ui-purple:#6657dc;
+    --ui-purple-soft:#f1efff;
+    --ui-green:#2fa668;
+    --ui-green-soft:#ecf8f1;
+    --ui-orange:#e89b21;
+    --ui-orange-soft:#fff5e6;
+    --ui-red:#d95560;
+    --ui-red-soft:#fff0f1;
+    --ui-blue:#3f82d5;
+    --ui-blue-soft:#eef6ff;
+}
+.ui-page{max-width:1450px;margin:0 auto}
+.ui-page-header{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;margin-bottom:1rem}
+.ui-page-header h1{margin:0;font-size:1.5rem;color:var(--ui-text);letter-spacing:-.02em}
+.ui-page-header p{margin:.28rem 0 0;color:var(--ui-muted);font-size:.78rem}
+.ui-chip{display:inline-flex;align-items:center;gap:.4rem;padding:.5rem .72rem;border:1px solid var(--ui-line);border-radius:999px;background:#fff;color:#626a7b;font-size:.66rem;font-weight:750}
+.ui-card{background:var(--ui-card);border:1px solid var(--ui-line);border-radius:17px;box-shadow:0 7px 24px rgba(35,42,73,.035)}
+.ui-card-pad{padding:1rem}
+.ui-section-title{display:flex;align-items:center;justify-content:space-between;gap:.8rem;padding-bottom:.8rem;border-bottom:1px solid #edf0f4;margin-bottom:.75rem}
+.ui-section-title h2{margin:0;font-size:.92rem;color:var(--ui-text)}
+.ui-section-title p{margin:.2rem 0 0;color:var(--ui-muted);font-size:.64rem}
+.ui-icon{width:36px;height:36px;display:grid;place-items:center;border-radius:11px;background:var(--ui-purple-soft);color:var(--ui-purple)}
+.ui-btn{display:inline-flex;align-items:center;justify-content:center;gap:.42rem;padding:.62rem .82rem;border-radius:10px;border:1px solid transparent;text-decoration:none;font-size:.7rem;font-weight:800;cursor:pointer}
+.ui-btn-primary{background:var(--ui-purple);color:#fff}
+.ui-btn-soft{background:#fff;border-color:var(--ui-line);color:#626a7a}
+.ui-btn-success{background:var(--ui-green);color:#fff}
+.ui-btn-danger{background:var(--ui-red);color:#fff}
+.ui-status{display:inline-flex;align-items:center;padding:.28rem .5rem;border-radius:999px;font-size:.58rem;font-weight:800;text-transform:capitalize}
+.ui-status.pending{background:var(--ui-orange-soft);color:#a86d12}
+.ui-status.endorsed{background:var(--ui-blue-soft);color:#3f6eb1}
+.ui-status.approved{background:var(--ui-green-soft);color:#27724b}
+.ui-status.rejected{background:var(--ui-red-soft);color:#aa3f49}
+.ui-status.cancelled{background:#f0f2f5;color:#747c8c}
+.ui-empty{text-align:center;padding:2rem 1rem;color:var(--ui-muted);font-size:.72rem}
+.ui-empty i{display:block;font-size:1.5rem;margin-bottom:.5rem;color:#c2c7d2}
+.ui-toast-note{padding:.72rem .82rem;border-radius:11px;background:#faf9ff;border:1px solid #ebe8ff;color:#646c7e;font-size:.69rem;line-height:1.5}
+@media(max-width:720px){.ui-page-header{align-items:flex-start;flex-direction:column}}

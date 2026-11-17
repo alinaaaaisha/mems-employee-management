@@ -1,0 +1,11 @@
+{% extends "index.html" %}
+
+{% block content %}
+    <h1>Dashboard</h1>
+    <p>Welcome, {{ employee.name }}!</p>
+    <ul>
+        <li><a href="{{ url_for('leave_applications') }}">Leave Applications</a></li>
+        <li><a href="{{ url_for('mc_claims') }}">MC Claims</a></li>
+        <li><a href="{{ url_for('memos') }}">Memos</a></li>
+    </ul>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "index.html" %}
+
+{% block content %}
+    <h1>Leave Applications</h1>
+    <form method="post">
+        <label for="employee_id">Employee ID:</label>
+        <input type="text" id="employee_id" name="employee_id"><br><br>
+        <label for="leave_type">Leave Type:</label>
+        <input type="text" id="leave_type" name="leave_type"><br><br>
+        <label for="start_date">Start Date:</label>
+        <input type="date" id="start_date" name="start_date"><br><br>
+        <label for="end_date">End Date:</label>
+        <input type="date" id="end_date" name="end_date"><br><br>
+        <input type="submit" value="Submit">
+    </form>
+    <ul>
+        {% for leave_application in leave_applications %}
+            <li>{{ leave_application.employee_id }} - {{ leave_application.leave_type }} - {{ leave_application.start_date }} - {{ leave_application.end_date }}</li>
+        {% endfor %}
+    </ul>
+{% endblock %}

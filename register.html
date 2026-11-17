@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <div class="auth-card">
+        <h2>Join us</h2>
+        <p class="subhead">Create a new account</p>
+
+        <form id="registerForm" action="dashboard.html" method="GET">
+            <div class="input-group">
+                <i class="fas fa-user"></i>
+                <input type="text" name="fullname" placeholder="Full name" value="Alex Rivera" required />
+            </div>
+            <div class="input-group">
+                <i class="fas fa-envelope"></i>
+                <input type="email" name="email" placeholder="Email address" value="alex@company.com" required />
+            </div>
+            <div class="input-group">
+                <i class="fas fa-lock"></i>
+                <input type="password" name="password" placeholder="Password" value="password123" required />
+            </div>
+            <div class="input-group">
+                <i class="fas fa-briefcase"></i>
+                <select name="role">
+                    <option value="staff">Staff</option>
+                    <option value="admin" selected>Admin</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary">
+                <i class="fas fa-user-plus"></i> Register
+            </button>
+            <div class="auth-footer">
+                <a href="login.html">← Back to login</a>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

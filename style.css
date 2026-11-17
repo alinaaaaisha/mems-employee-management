@@ -1,0 +1,1966 @@
+/* MEMS-STYLE-V24 */
+/* =====================================================================
+   MEMS - Design System
+   Micro-CTL Employee Management System
+
+   PALETTE (from second file)
+     Page      #f4f7fc   light blue-gray
+     Card      #ffffff   white surface
+     Sidebar   #1a2e3f   dark navy
+     Ink       #0b1e2b   near-black text
+     Primary   #2f6bff   blue primary
+     Success   #28a745   green
+     Danger    #dc3545   red
+     Warning   #ffc107   yellow
+     Info      #17a2b8   teal
+
+   Layout: a coloured rail on the left, a tinted canvas, and white
+   rounded cards for every block of content.
+   ===================================================================== */
+
+/* One family for the whole system. Fraunces was dropped: two typefaces
+   were never both loading, and mems-modern.css asked for Inter without
+   importing it, so body text silently fell back to Segoe UI. */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --bg:          #f4f7fc;
+    --surface:     #ffffff;
+    --surface-alt: #f8faff;
+    --rail:        #1a2e3f;
+    --rail-dark:   #143040;
+    --rail-light:  #2d4a62;
+    --snow:        #ffffff;
+
+    --ink:         #0b1e2b;
+    --ink-soft:    #1f3a57;
+    --muted:       #5b6f7e;
+    --line:        #e8edf3;
+    --line-soft:   #eef3f8;
+
+    --olive:       #28a745;
+    --olive-soft:  #d4edda;
+    --tan:         #8aa3b9;
+    --tan-soft:    #e6edf6;
+
+    --danger:      #dc3545;
+    --danger-soft: #fce9e9;
+    --warn:        #ffc107;
+    --warn-soft:   #fff3cd;
+    --info:        #17a2b8;
+    --info-soft:   #d1ecf1;
+
+    --primary:     #2f6bff;
+    --primary-soft: #e6edff;
+
+    --r-sm: 10px;
+    --r:    16px;
+    --r-lg: 22px;
+
+    --shadow:    0 2px 10px rgba(0,0,0,0.04);
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+
+    /* Kept as a variable so the 10 rules that use it still work,
+       but pointed at the same family as everything else. */
+    --serif: 'Plus Jakarta Sans', -apple-system, 'Segoe UI', sans-serif;
+    --sans:  'Plus Jakarta Sans', -apple-system, 'Segoe UI', sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 { margin: 0; font-weight: 700; letter-spacing: -0.02em; }
+a { color: var(--primary); }
+
+/* =====================================================================
+   Shell
+   ===================================================================== */
+.app-container { display: flex; min-height: 100vh; }
+
+.sidebar {
+    width: 264px;
+    flex: 0 0 264px;
+    background: var(--rail);
+    color: var(--snow);
+    padding: 1.5rem 1rem;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    border-radius: 0 var(--r-lg) var(--r-lg) 0;
+}
+
+.sidebar-header { 
+    padding: 0 .5rem 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+.sidebar-sub {
+    color: rgba(255,255,255,0.62);
+    font-size: .72rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    margin: .4rem 0 0;
+}
+
+.sidebar-menu { list-style: none; margin: .5rem 0 0; padding: 0; }
+.sidebar-menu li { margin-bottom: .2rem; }
+
+.sidebar-menu a {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    padding: .7rem .9rem;
+    border-radius: 12px;
+    color: rgba(255,255,255,0.85);
+    text-decoration: none;
+    font-size: .9rem;
+    font-weight: 500;
+    transition: background .15s, color .15s;
+}
+.sidebar-menu a i { width: 18px; text-align: center; font-size: .95rem; opacity: .9; }
+.sidebar-menu a:hover { background: rgba(255,255,255,0.08); color: var(--snow); }
+
+.sidebar-menu a.active {
+    background: var(--primary);
+    color: var(--snow);
+    font-weight: 700;
+    box-shadow: var(--shadow-sm);
+}
+.sidebar-menu a.active i { opacity: 1; }
+
+.sidebar-menu a .badge {
+    background: var(--danger);
+    color: white;
+    font-size: 0.7rem;
+    padding: 0.1rem 0.5rem;
+    border-radius: 20px;
+    margin-left: auto;
+}
+
+/* Sidebar Logo */
+.sidebar-logo {
+    display: block;
+    width: 50%;
+    padding: 0.25rem 0.5rem 0.75rem;
+    line-height: 0;
+}
+
+.sidebar-logo img {
+    display: block;
+    width: 50%;
+    max-width: 90px;
+    height: auto;
+    margin: 0 auto;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+    opacity: 0.95;
+}
+
+.sidebar-logo:hover img { opacity: 1; }
+
+.sidebar-header .sidebar-sub {
+    margin-top: 0.25rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.03em;
+}
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 1.75rem 2rem 3rem;
+}
+
+/* =====================================================================
+   Top bar
+   ===================================================================== */
+.top-bar {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--line);
+}
+.top-bar-left h1 {
+    font-family: var(--serif);
+    font-size: 2rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+.greeting, .subhead { display: block; color: var(--muted); font-size: .88rem; margin-top: .15rem; }
+.top-bar-right { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
+
+.employee-id, .role-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    padding: .4rem .85rem;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    font-size: .78rem;
+    font-weight: 600;
+    color: var(--ink-soft);
+}
+.role-badge.admin-badge { background: var(--rail); color: var(--snow); border-color: var(--rail); }
+
+/* =====================================================================
+   Cards
+   ===================================================================== */
+.content-wrapper,
+.dashboard-panel,
+.form-container,
+.ent-panel,
+.claim-meter,
+.table-responsive,
+.memo-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    box-shadow: var(--shadow);
+}
+.content-wrapper { padding: 1.6rem; }
+.dashboard-panel, .form-container { padding: 1.4rem; }
+
+.content-wrapper .dashboard-panel,
+.content-wrapper .form-container,
+.content-wrapper .ent-panel,
+.content-wrapper .claim-meter,
+.content-wrapper .table-responsive,
+.content-wrapper .memo-card { box-shadow: none; }
+
+.section-title {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin: 0 0 1rem;
+    display: flex;
+    align-items: center;
+    gap: .55rem;
+}
+.section-title i { color: var(--primary); font-size: .95rem; }
+
+/* =====================================================================
+   Stat cards
+   ===================================================================== */
+.stats-grid, .dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+.stat-card {
+    display: flex;
+    align-items: center;
+    gap: .9rem;
+    padding: 1.15rem 1.25rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    box-shadow: var(--shadow);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+}
+.stat-icon {
+    width: 44px; height: 44px;
+    flex: 0 0 44px;
+    border-radius: 13px;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--primary-soft) !important;
+    color: var(--primary) !important;
+    font-size: 1.05rem;
+}
+.stat-icon i { color: inherit !important; }
+.stat-content { min-width: 0; }
+.stat-value {
+    font-family: var(--serif);
+    font-size: 1.7rem;
+    font-weight: 600;
+    line-height: 1.1;
+    color: var(--ink);
+}
+.stat-label { font-size: .78rem; color: var(--muted); margin-top: .1rem; }
+
+/* =====================================================================
+   Buttons
+   ===================================================================== */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    width: 100%;
+    padding: .8rem 1.4rem;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    background: var(--rail);
+    color: var(--snow);
+    font-family: var(--sans);
+    font-size: .9rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform .12s, background .15s;
+}
+.btn:hover  { background: var(--rail-dark); transform: translateY(-1px); }
+.btn:active { transform: translateY(0); }
+
+.btn-primary { background: var(--primary); }
+.btn-primary:hover { background: #1a4fcc; }
+.btn-success { background: var(--olive); }
+.btn-success:hover { background: #218838; }
+.btn-danger  { background: var(--danger); }
+.btn-danger:hover  { background: #c82333; }
+
+.btn-ghost, .btn-quiet {
+    background: var(--surface);
+    color: var(--ink);
+    border-color: var(--line);
+}
+.btn-ghost:hover, .btn-quiet:hover { background: var(--surface-alt); }
+
+.btn-small { width: auto; padding: .45rem 1rem; font-size: .8rem; }
+.action-group { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; }
+.action-group .btn { width: auto; }
+
+/* =====================================================================
+   Forms
+   ===================================================================== */
+.form-group { margin-bottom: 1.1rem; }
+.form-group label {
+    display: block;
+    font-size: .8rem;
+    font-weight: 700;
+    color: var(--ink-soft);
+    margin-bottom: .4rem;
+}
+.form-group small { display: block; color: var(--muted); font-size: .76rem; margin-top: .35rem; }
+
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+input[type="text"], input[type="email"], input[type="password"],
+input[type="date"], input[type="number"], input[type="search"],
+input[type="file"], select, textarea {
+    width: 100%;
+    padding: .72rem .9rem;
+    border: 1.5px solid var(--line);
+    border-radius: var(--r-sm);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: .9rem;
+    transition: 0.2s;
+}
+textarea { resize: vertical; min-height: 90px; }
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(47,107,255,0.1);
+}
+
+.input-group { position: relative; margin-bottom: 1rem; }
+.input-group i {
+    position: absolute;
+    left: 15px; top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    pointer-events: none;
+    font-size: .9rem;
+}
+.input-group input { padding-left: 42px; }
+
+/* =====================================================================
+   Tables
+   ===================================================================== */
+.table-responsive { overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; font-size: .875rem; }
+.table thead th {
+    text-align: left;
+    padding: .85rem 1rem;
+    background: var(--surface-alt);
+    color: var(--muted);
+    font-size: .72rem;
+    font-weight: 800;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    border-bottom: 2px solid var(--line);
+}
+.table tbody td {
+    padding: .9rem 1rem;
+    border-bottom: 1px solid var(--line-soft);
+    vertical-align: top;
+    color: var(--ink);
+}
+.table tbody tr:last-child td { border-bottom: none; }
+.table tbody tr:hover { background: var(--surface-alt); }
+
+/* =====================================================================
+   Badges
+   ===================================================================== */
+.status-badge, .claim-badge, .priority-badge, .leave-type,
+.role-pill, .emp-status, .halfday-tag, .badge {
+    display: inline-block;
+    padding: .25rem .7rem;
+    border-radius: 999px;
+    font-size: .74rem;
+    font-weight: 700;
+    white-space: nowrap;
+    background: var(--tan-soft);
+    color: var(--rail-dark);
+}
+
+.status-badge.pending,   .claim-badge.pending,   .priority-badge.normal { background: var(--warn-soft);  color: #856404; }
+.status-badge.endorsed,  .claim-badge.endorsed,  .priority-badge.low    { background: var(--info-soft);  color: #0c5460; }
+.status-badge.approved,  .claim-badge.approved,  .claim-badge.paid      { background: var(--olive-soft); color: #155724; }
+.status-badge.rejected,  .claim-badge.rejected,  .priority-badge.urgent { background: var(--danger-soft);color: #721c24; }
+.status-badge.cancelled { background: var(--surface-alt); color: var(--muted); }
+.priority-badge.high, .claim-badge.unpaid { background: var(--warn-soft); color: #856404; }
+.priority-badge.medium { background: var(--warn-soft); color: #856404; }
+
+.leave-type.annual { background: #cce5ff; color: #004085; }
+.leave-type.medical,
+.leave-type.medical_certificate,
+.leave-type.sick { background: var(--danger-soft); color: #721c24; }
+.leave-type.emergency { background: var(--danger-soft); color: #721c24; }
+.leave-type.maternity,
+.leave-type.paternity { background: var(--info-soft); color: #0c5460; }
+.leave-type.other,
+.leave-type.special_paid,
+.leave-type.unpaid { background: var(--tan-soft); color: var(--rail-dark); }
+
+.role-pill.admin    { background: var(--rail);   color: var(--snow); }
+.role-pill.director { background: var(--rail-light); color: var(--snow); }
+.role-pill.manager  { background: var(--primary); color: var(--snow); }
+.role-pill.hod      { background: var(--tan);   color: var(--ink); }
+
+.emp-status.active    { background: var(--olive-soft); color: #155724; }
+.emp-status.probation { background: var(--warn-soft);  color: #856404; }
+.emp-status.inactive  { background: var(--surface-alt); color: var(--muted); }
+.emp-status.resigned  { background: var(--danger-soft); color: #721c24; }
+
+.halfday-tag { background: var(--info-soft); color: #0c5460; font-size: .68rem; }
+
+/* =====================================================================
+   Alerts
+   ===================================================================== */
+.alert {
+    display: flex;
+    align-items: flex-start;
+    gap: .6rem;
+    padding: .9rem 1.1rem;
+    border-radius: var(--r-sm);
+    font-size: .88rem;
+    margin-bottom: 1.2rem;
+    border: 1px solid transparent;
+}
+.alert-success { background: var(--olive-soft);  color: #155724; border-color: #c3e6cb; }
+.alert-error   { background: var(--danger-soft); color: #721c24; border-color: #f5c6cb; }
+
+/* =====================================================================
+   Memo Cards (from second file)
+   ===================================================================== */
+.memos-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.memo-card {
+    padding: 1.5rem;
+    border-left: 4px solid var(--line);
+    transition: background 0.2s;
+}
+
+.memo-card.unread {
+    border-left-color: var(--primary);
+    background: var(--primary-soft);
+}
+
+.memo-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 0.8rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.memo-title-section {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+}
+
+.memo-title-section h3 {
+    font-size: 1.05rem;
+    color: var(--ink);
+    font-family: var(--serif);
+}
+
+.unread-badge {
+    background: var(--primary);
+    color: white;
+    font-size: 0.65rem;
+    padding: 0.1rem 0.6rem;
+    border-radius: 20px;
+}
+
+.memo-body p {
+    color: var(--ink-soft);
+    line-height: 1.6;
+    font-size: 0.95rem;
+    margin: 0;
+}
+
+.memo-footer {
+    margin-top: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.memo-author {
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+.read-status {
+    color: var(--olive);
+    font-size: 0.8rem;
+}
+
+.memo-item {
+    padding: 0.8rem 0;
+    border-bottom: 1px solid var(--line-soft);
+}
+
+.memo-item:last-child {
+    border-bottom: none;
+}
+
+.memo-title {
+    font-weight: 500;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.memo-meta {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 0.3rem;
+}
+
+/* =====================================================================
+   Leave Info (from second file)
+   ===================================================================== */
+.leave-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.info-card {
+    background: var(--surface-alt);
+    padding: 1.5rem;
+    border-radius: var(--r);
+    border: 1px solid var(--line);
+}
+
+.info-card h4 {
+    color: var(--ink);
+    margin-bottom: 0.8rem;
+    font-family: var(--serif);
+}
+
+.balance-display {
+    font-size: 2.5rem;
+    font-weight: 600;
+    color: var(--rail);
+    font-family: var(--serif);
+}
+
+.info-text {
+    color: var(--muted);
+    font-size: 0.85rem;
+    margin-top: 0.3rem;
+}
+
+.leave-types-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.4rem;
+    padding: 0;
+}
+
+.leave-types-list li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+}
+
+.type-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.type-dot.annual { background: #004085; }
+.type-dot.sick { background: #721c24; }
+.type-dot.medical_certificate { background: #856404; }
+.type-dot.emergency { background: #721c24; }
+.type-dot.unpaid { background: var(--muted); }
+
+/* =====================================================================
+   Empty state
+   ===================================================================== */
+.empty-state { text-align: center; padding: 3rem 1rem; color: var(--muted); }
+.empty-state i { font-size: 2.4rem; color: var(--tan); margin-bottom: .8rem; display: block; }
+.empty-state p { margin: .3rem 0; }
+
+/* =====================================================================
+   Auth pages
+   ===================================================================== */
+.auth-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+    background: linear-gradient(135deg, var(--bg) 0%, #dce3ea 100%);
+}
+.auth-card {
+    width: 100%;
+    max-width: 420px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    padding: 2.2rem;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+    text-align: center;
+}
+.auth-header { 
+    padding-bottom: 1.2rem; 
+    border-bottom: 1px solid var(--line-soft); 
+    margin-bottom: 1.4rem; 
+    text-align: center;
+}
+.auth-card h2 {
+    font-family: var(--serif);
+    font-size: 1.7rem;
+    font-weight: 600;
+    margin-bottom: .2rem;
+}
+.auth-header h1 {
+    font-size: 1.8rem;
+    color: var(--rail);
+    margin-bottom: 0.3rem;
+}
+.auth-header h1 i {
+    color: var(--primary);
+}
+.subtitle { color: var(--muted); font-size: .86rem; margin: 0 0 1.4rem; }
+.auth-card form { text-align: left; }
+.auth-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1.3rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--line-soft);
+    font-size: .84rem;
+}
+.auth-footer a { color: var(--primary); text-decoration: none; font-weight: 600; }
+.auth-footer a:hover { text-decoration: underline; }
+.auth-card .subhead {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin-bottom: 1.8rem;
+}
+
+/* =====================================================================
+   Utilities
+   ===================================================================== */
+.muted      { color: var(--muted); font-size: .82rem; }
+.nowrap     { white-space: nowrap; }
+.text-right { text-align: right; }
+.view-all {
+    display: inline-block;
+    margin-top: 1rem;
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+.view-all:hover { text-decoration: underline; }
+
+/* =====================================================================
+   Responsive (from first file, enhanced with second file breakpoints)
+   ===================================================================== */
+@media (max-width: 992px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+    .leave-info {
+        grid-template-columns: 1fr;
+    }
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 900px) {
+    /* Sidebar layout removed from here: it made the rail a static
+       full-width strip, which fought the off-canvas drawer defined
+       lower down. All phone layout now lives in one block at the end
+       of this file. */
+    .main-content { padding: 1.25rem; }
+    .form-row { grid-template-columns: 1fr; }
+    .top-bar-left h1 { font-size: 1.55rem; }
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        width: 200px;
+        padding: 1rem;
+    }
+    .sidebar-logo img { max-width: 40px; }
+    .main-content {
+        margin-left: 0;
+        padding: 1rem;
+    }
+    .stats-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+    .top-bar-left h1 {
+        font-size: 1.4rem;
+    }
+    .top-bar-left .greeting {
+        display: block;
+        margin-left: 0;
+    }
+    .leave-types-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 576px) {
+    /* The sidebar rules that were here turned the rail into a 60px
+       icon-only strip and hid every menu label. That suited a rail that
+       was always on screen; it does not suit the off-canvas drawer,
+       where there is room for the words and no way to guess an icon.
+       Drawer layout is handled in the block at the end of this file. */
+    .main-content {
+        margin-left: 0;
+        padding: 0.8rem;
+    }
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+    .top-bar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .auth-card {
+        padding: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .top-bar-left h1 { font-size: 1.3rem; }
+    .stat-card { padding: 0.9rem 1rem; }
+    .stat-value { font-size: 1.3rem; }
+}
+
+/* =====================================================================
+   Mod sidebar sempit pada skrin kecil (from second file)
+   ===================================================================== */
+@media (max-width: 768px) {
+    .sidebar-logo { padding: 0.25rem 0; }
+    .sidebar-logo img { max-width: 40px; }
+}
+
+/* =========================================================
+   MEMS RESPONSIVE MOBILE FIX V2
+   ========================================================= */
+.mobile-menu-btn,
+.mobile-sidebar-close,
+.mobile-sidebar-overlay { display:none; }
+
+@media (max-width:1024px) {
+    html, body { overflow-x:hidden; }
+    .app-container { display:block !important; width:100% !important; min-height:100vh; }
+
+    .sidebar {
+        position:fixed !important;
+        inset:0 auto 0 0 !important;
+        width:min(285px,86vw) !important;
+        max-width:285px !important;
+        height:100dvh !important;
+        z-index:2000 !important;
+        transform:translateX(-105%) !important;
+        transition:transform .22s ease !important;
+        overflow-y:auto !important;
+        box-shadow:16px 0 45px rgba(22,28,45,.18);
+    }
+    body.mobile-sidebar-open .sidebar { transform:translateX(0) !important; }
+
+    .mobile-menu-btn {
+        display:grid;
+        place-items:center;
+        position:fixed;
+        top:12px;
+        left:12px;
+        z-index:1800;
+        width:42px;
+        height:42px;
+        padding:0;
+        border:1px solid #e3e6ee;
+        border-radius:12px;
+        background:#fff;
+        color:#6256d9;
+        box-shadow:0 6px 18px rgba(30,36,60,.10);
+        cursor:pointer;
+    }
+    .mobile-sidebar-close {
+        display:grid;
+        place-items:center;
+        position:absolute;
+        top:12px;
+        right:12px;
+        z-index:3;
+        width:34px;
+        height:34px;
+        border:0;
+        border-radius:10px;
+        background:#f2f3f7;
+        color:#687081;
+        cursor:pointer;
+    }
+    .mobile-sidebar-overlay {
+        display:block;
+        position:fixed;
+        inset:0;
+        z-index:1900;
+        background:rgba(18,23,35,.42);
+        opacity:0;
+        visibility:hidden;
+        pointer-events:none;
+        transition:.2s ease;
+    }
+    body.mobile-sidebar-open .mobile-sidebar-overlay {
+        opacity:1;
+        visibility:visible;
+        pointer-events:auto;
+    }
+    body.mobile-sidebar-open { overflow:hidden; }
+
+    .main-content {
+        margin-left:0 !important;
+        width:100% !important;
+        max-width:none !important;
+        min-width:0 !important;
+        padding:70px 20px 28px !important;
+    }
+}
+
+@media (max-width:600px) {
+    .main-content { padding:66px 12px 22px !important; }
+    .mobile-menu-btn { top:10px; left:10px; width:40px; height:40px; }
+}
+
+/* =====================================================================
+   Sticky header and footer
+   ---------------------------------------------------------------------
+   Both are fixed to the viewport and sit to the right of the rail, so
+   .main-content needs matching padding or its first and last rows hide
+   underneath them.
+   ===================================================================== */
+:root {
+    --topbar-h: 46px;
+    --footbar-h: 34px;
+}
+
+.app-topbar,
+.app-footerbar {
+    position: fixed;
+    left: 264px;                 /* clears the sidebar */
+    right: 0;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0 1.5rem;
+    font-family: var(--sans);
+    font-size: .82rem;
+}
+
+.app-topbar {
+    top: 0;
+    height: var(--topbar-h);
+    background: rgba(253, 248, 238, .92);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line);
+    color: var(--ink-soft);
+}
+.app-topbar-left  { display: flex; align-items: center; gap: .5rem; font-weight: 700; color: var(--ink); }
+.app-topbar-left i { color: var(--rail); }
+.app-topbar-right { display: flex; align-items: center; gap: .45rem; color: var(--muted); }
+.app-topbar-right i { color: var(--rail); font-size: .78rem; }
+.app-topbar-sep { color: var(--line); }
+.app-topbar-tz {
+    background: var(--tan-soft);
+    color: var(--rail-dark);
+    border-radius: 999px;
+    padding: .1rem .45rem;
+    font-size: .68rem;
+    font-weight: 800;
+    letter-spacing: .04em;
+}
+#kl-time { font-variant-numeric: tabular-nums; min-width: 84px; display: inline-block; }
+
+.app-footerbar {
+    bottom: 0;
+    height: var(--footbar-h);
+    background: var(--ink);
+    color: rgba(255, 250, 250, .78);
+    font-size: .74rem;
+    border-top: 1px solid var(--ink);
+}
+.app-footerbar-right { color: rgba(255, 250, 250, .5); }
+
+/* Make room for both bars */
+.main-content {
+    padding-top: calc(1.75rem + var(--topbar-h));
+    padding-bottom: calc(2rem + var(--footbar-h));
+}
+.sidebar { padding-bottom: calc(1.5rem + var(--footbar-h)); }
+
+/* =====================================================================
+   Staff list avatars
+   ===================================================================== */
+.staff-cell { display: flex; align-items: flex-start; gap: .7rem; }
+.staff-avatar {
+    width: 38px;
+    height: 38px;
+    flex: 0 0 38px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--line);
+    background: var(--tan-soft);
+}
+.staff-avatar.fallback {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: .95rem;
+    color: var(--rail-dark);
+}
+.staff-copy { min-width: 0; }
+
+/* Confirmation status pill, shown under the activity status */
+.conf-status {
+    display: inline-block;
+    padding: .15rem .55rem;
+    border-radius: 999px;
+    font-size: .68rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+.conf-status.probation { background: var(--warn-soft);  color: var(--warn); }
+.conf-status.confirmed { background: var(--olive-soft); color: var(--olive); }
+
+@media (max-width: 900px) {
+    .app-topbar, .app-footerbar { left: 0; }
+    .app-topbar-left span { display: none; }
+    /* The mobile rules above use !important on .main-content padding,
+       so these must match it or the first and last rows slide under
+       the fixed bars on a phone. */
+    .main-content { padding: calc(70px + var(--topbar-h)) 20px calc(28px + var(--footbar-h)) !important; }
+}
+@media (max-width: 600px) {
+    .main-content { padding: calc(66px + var(--topbar-h)) 12px calc(22px + var(--footbar-h)) !important; }
+}
+
+/* =====================================================================
+   Login page copyright
+   ---------------------------------------------------------------------
+   The signed-in pages take their copyright from the sticky footer in
+   sidebar.php. Login has no sidebar, so it gets this instead: centred
+   under the card rather than pinned, since the auth page is a single
+   centred column with nothing to scroll past.
+   ===================================================================== */
+.auth-copyright {
+    position: absolute;
+    bottom: 1.4rem;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-family: var(--sans);
+    font-size: .74rem;
+    color: var(--muted);
+    line-height: 1.6;
+}
+.auth-copyright span {
+    display: block;
+    font-size: .68rem;
+    color: var(--tan);
+    margin-top: .15rem;
+}
+.auth-container { position: relative; padding-bottom: 4.5rem; }
+
+@media (max-height: 700px) {
+    /* On a short window let it sit in the flow instead of overlapping */
+    .auth-copyright { position: static; margin-top: 1.6rem; }
+    .auth-container { padding-bottom: 2rem; }
+}
+
+/* =====================================================================
+   Sign-in pages: split layout
+   ---------------------------------------------------------------------
+   Company photo on the left, form on the right. The photo is supplied
+   through the --auth-photo custom property, set by authPanel() in
+   brand.php, so the desktop panel and the mobile background always
+   use the same file and the same missing-file fallback.
+   ===================================================================== */
+.auth-container {
+    display: flex;
+    align-items: stretch;
+    justify-content: flex-start;
+    min-height: 100vh;
+    padding: 0;
+    background: var(--surface);
+    position: relative;
+}
+
+/* ---- left panel ---- */
+.auth-panel {
+    position: relative;
+    flex: 0 0 46%;
+    max-width: 46%;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 3rem;
+    color: #fff;
+    background: linear-gradient(140deg, var(--rail), var(--rail-dark));
+}
+.auth-panel-photo {
+    position: absolute;
+    inset: 0;
+    background-image: var(--auth-photo);
+    background-size: cover;
+    background-position: center;
+}
+/* Scrim keeps the text legible whatever the photo looks like */
+.auth-panel-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(140deg,
+              rgba(255, 255, 255, 0.41));
+}
+.auth-panel-body { position: relative; z-index: 2; }
+
+.auth-panel-logo {
+    display: block;
+    max-width: 210px;
+    max-height: 66px;
+    height: auto;
+    margin-bottom: 2rem;
+    filter: brightness(1) invert(0);
+}
+.auth-panel-wordmark {
+    font-family: var(--serif, Georgia, serif);
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: .04em;
+    margin-bottom: 2rem;
+}
+.auth-panel-title {
+    font-family: var(--serif, Georgia, serif);
+    font-size: 2.35rem;
+    font-weight: 700;
+    line-height: 1.18;
+    margin: 0 0 .9rem;
+    text-shadow: 0 2px 18px rgba(0, 0, 0, .35);
+}
+.auth-panel-tagline {
+    font-size: 1rem;
+    line-height: 1.6;
+    margin: 0;
+    max-width: 30ch;
+    color: rgba(0, 0, 0, 0.985);
+}
+.auth-photo-missing {
+    margin-top: 1.6rem;
+    padding: .7rem .9rem;
+    border: 1px dashed rgba(255, 255, 255, .45);
+    border-radius: 10px;
+    font-size: .78rem;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, .85);
+    max-width: 34ch;
+}
+.auth-photo-missing code {
+    background: rgba(255, 255, 255, .16);
+    padding: .05rem .3rem;
+    border-radius: 4px;
+}
+.auth-panel-copy {
+    position: relative;
+    z-index: 2;
+    margin-top: auto;
+    padding-top: 2rem;
+    font-size: .76rem;
+    color: rgba(0, 0, 0, .35);
+}
+
+
+/* ---- right side: the form ---- */
+.auth-container .auth-card {
+    flex: 1 1 auto;
+    max-width: 460px;
+    margin: auto;
+    border: none;
+    box-shadow: none;
+    background: transparent;
+    padding: 2.5rem 3rem;
+}
+
+/* The panel already carries the copyright on desktop */
+.auth-container .auth-copyright { display: none; }
+
+/* ---------------------------------------------------------------------
+   Phones: the photo becomes the page background behind the form
+   --------------------------------------------------------------------- */
+@media (max-width: 860px) {
+    .auth-container {
+        display: block;
+        background-image: var(--auth-photo);
+        background-size: cover;
+        background-position: center;
+        background-attachment: scroll;
+        padding: 1.5rem 1rem 4.5rem;
+    }
+    /* Scrim over the whole page so the card stays readable */
+    .auth-container::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background: linear-gradient(160deg, rgba(0,0,0,.66), rgba(0,0,0,.48));
+        z-index: 0;
+    }
+    .auth-panel { display: none; }
+
+    .auth-container .auth-card {
+        position: relative;
+        z-index: 1;
+        margin: 2rem auto;
+        max-width: 420px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--r-lg);
+        box-shadow: 0 18px 50px rgba(0, 0, 0, .28);
+        padding: 2rem 1.6rem;
+    }
+    .auth-container .auth-copyright {
+        display: block;
+        position: relative;
+        z-index: 1;
+        color: rgba(255, 255, 255, .82);
+        margin-top: 1.2rem;
+    }
+    .auth-container .auth-copyright span { color: rgba(255, 255, 255, .6); }
+}
+
+/* If no photo is set, the mobile scrim would darken a blank page */
+@media (max-width: 860px) {
+    .auth-container { background-color: var(--rail); }
+}
+
+/* =====================================================================
+   Sidebar: grouped navigation, collapse toggle
+   ===================================================================== */
+.nav-group-toggle {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    width: 100%;
+    padding: .7rem .9rem;
+    border: none;
+    background: transparent;
+    border-radius: 12px;
+    /* Inherits the rail's own text colour. Hardcoding white made the
+       group labels invisible once the theme switched the sidebar to a
+       white background - clickable, but unreadable. */
+    color: inherit;
+    opacity: .85;
+    font-family: inherit;
+    font-size: .9rem;
+    font-weight: 500;
+    cursor: pointer;
+    text-align: left;
+}
+.nav-group-toggle:hover {
+    background: rgba(125, 125, 125, .12);
+    opacity: 1;
+}
+.nav-group-toggle > span { flex: 1; }
+.nav-group-toggle i:first-child { width: 18px; text-align: center; opacity: .9; }
+.nav-chevron {
+    font-size: .68rem;
+    opacity: .6;
+    transition: transform .18s ease;
+}
+.nav-group.open > .nav-group-toggle .nav-chevron { transform: rotate(180deg); }
+
+.nav-sub {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height .22s ease;
+}
+.nav-group.open > .nav-sub { max-height: 420px; }
+.nav-sub a {
+    padding-left: 2.6rem;
+    font-size: .86rem;
+}
+/* A short guide line makes the nesting readable without indentation alone */
+.nav-sub li { position: relative; }
+.nav-sub li::before {
+    content: "";
+    position: absolute;
+    left: 1.55rem;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: currentColor;
+    opacity: .18;
+}
+
+/* ---- collapse toggle ---- */
+/* Desktop collapse only. Below 1024px the existing .mobile-menu-btn
+   takes over and slides the rail in as an overlay, so showing both
+   would give two hamburgers that behave differently. */
+@media (max-width: 1024px) {
+    .sidebar-toggle { display: none; }
+    body.sidebar-hidden .sidebar { margin-left: 0; }
+}
+
+.sidebar-toggle {
+    position: fixed;
+    top: 8px;
+    left: 8px;
+    z-index: 60;
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--ink);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-sm);
+    transition: left .22s ease;
+}
+.sidebar-toggle:hover { background: var(--surface-alt); }
+
+/* Sits inside the rail while it is open, so it never covers the logo */
+body:not(.sidebar-hidden) .sidebar-toggle {
+    left: calc(264px - 44px);
+    background: rgba(125, 125, 125, .14);
+    border-color: rgba(125, 125, 125, .25);
+    color: inherit;
+}
+
+body.sidebar-hidden .sidebar {
+    margin-left: -264px;
+}
+.sidebar { transition: margin-left .22s ease; }
+
+body.sidebar-hidden .app-topbar,
+body.sidebar-hidden .app-footerbar { left: 0; }
+.app-topbar, .app-footerbar { transition: left .22s ease; }
+
+/* The top bar starts after the toggle so they never overlap */
+.app-topbar { padding-left: 3.2rem; }
+body:not(.sidebar-hidden) .app-topbar { padding-left: 1.5rem; }
+
+/* =====================================================================
+   Notification bell
+   ===================================================================== */
+.bell-wrap { position: relative; display: inline-flex; }
+
+.mems-top-alert {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: var(--surface);
+    color: var(--ink-soft);
+    cursor: pointer;
+}
+.mems-top-alert:hover { background: var(--surface-alt); }
+
+.bell-badge {
+    position: absolute;
+    top: -3px;
+    right: -3px;
+    min-width: 19px;
+    height: 19px;
+    padding: 0 5px;
+    border-radius: 999px;
+    background: #dc3545;
+    color: #fff;
+    font-size: .68rem;
+    font-weight: 800;
+    line-height: 19px;
+    text-align: center;
+    box-shadow: 0 0 0 2px var(--surface);
+}
+
+.bell-panel {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    width: 360px;
+    max-height: 60vh;
+    overflow-y: auto;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    box-shadow: 0 18px 50px rgba(0, 0, 0, .16);
+    z-index: 70;
+}
+.bell-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: .85rem 1rem;
+    border-bottom: 1px solid var(--line);
+    font-size: .88rem;
+    color: var(--ink);
+    position: sticky;
+    top: 0;
+    background: var(--surface);
+}
+.bell-head span {
+    background: var(--surface-alt);
+    color: var(--muted);
+    border-radius: 999px;
+    padding: .1rem .5rem;
+    font-size: .74rem;
+    font-weight: 700;
+}
+.bell-list { padding: .35rem; }
+
+.bell-item {
+    display: flex;
+    gap: .7rem;
+    padding: .7rem .75rem;
+    border-radius: 10px;
+    text-decoration: none;
+    color: inherit;
+}
+.bell-item:hover { background: var(--surface-alt); }
+.bell-item-icon {
+    width: 32px;
+    height: 32px;
+    flex: 0 0 32px;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--surface-alt);
+    color: var(--rail);
+    font-size: .8rem;
+}
+.bell-item.urgent .bell-item-icon { background: #fbe9e7; color: #b4443a; }
+.bell-item.leave  .bell-item-icon { background: #e7f0ff; color: #1a4fcc; }
+.bell-item.claim  .bell-item-icon { background: #e8ede3; color: #5f6f52; }
+.bell-item-copy { min-width: 0; display: flex; flex-direction: column; gap: .12rem; }
+.bell-item-copy strong { font-size: .87rem; font-weight: 600; line-height: 1.35; }
+.bell-item-copy span   { font-size: .76rem; color: var(--muted); }
+
+.bell-empty { padding: 2.2rem 1rem; text-align: center; color: var(--muted); }
+.bell-empty i { font-size: 1.7rem; color: #5f6f52; display: block; margin-bottom: .5rem; }
+.bell-empty p { margin: 0; font-size: .85rem; }
+
+@media (max-width: 860px) {
+    .bell-panel { width: calc(100vw - 2rem); right: -0.5rem; }
+    body:not(.sidebar-hidden) .sidebar-toggle { left: 8px; }
+}
+
+/* =====================================================================
+   Leave approval trail
+   ===================================================================== */
+.flow-btn {
+    width: 30px; height: 30px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--muted);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: .72rem;
+}
+.flow-btn:hover { background: var(--surface-alt); color: var(--ink); }
+.flow-btn i { transition: transform .18s ease; }
+.flow-btn.open i { transform: rotate(180deg); }
+
+.flow-row > td { background: var(--surface-alt); padding: 1.1rem 1.4rem; }
+
+.flow-track { list-style: none; margin: 0; padding: 0 0 0 .4rem; }
+.flow-step {
+    position: relative;
+    padding: 0 0 1.1rem 1.6rem;
+    border-left: 2px solid var(--line);
+}
+.flow-step:last-child { border-left-color: transparent; padding-bottom: 0; }
+.flow-dot {
+    position: absolute;
+    left: -7px; top: 2px;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--line);
+    border: 2px solid var(--surface-alt);
+}
+.flow-step.done    .flow-dot { background: #5f6f52; }
+.flow-step.stopped .flow-dot { background: #b4443a; }
+.flow-step.waiting .flow-dot { background: #b07d22; }
+.flow-step.done    { border-left-color: #cbd6c2; }
+
+.flow-copy { display: flex; flex-direction: column; gap: .12rem; }
+.flow-copy strong { font-size: .86rem; color: var(--ink); }
+.flow-who  { font-size: .8rem; color: var(--ink-soft); }
+.flow-when { font-size: .75rem; color: var(--muted); }
+.flow-note {
+    font-size: .78rem;
+    color: var(--ink-soft);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: .4rem .6rem;
+    margin-top: .25rem;
+    max-width: 60ch;
+}
+
+/* =====================================================================
+   Sign-in pages: violet accent to match the landing page
+   ---------------------------------------------------------------------
+   index.php and login.php are the two screens a visitor sees before
+   signing in, so they share a palette. Everything past the sign-in
+   keeps the blue application theme.
+   ===================================================================== */
+.auth-container {
+    background:
+        radial-gradient(760px 520px at 12% 8%,  #ffe9d9 0%, transparent 58%),
+        radial-gradient(720px 560px at 88% 18%, #e5dcff 0%, transparent 60%),
+        #f3f1fb;
+    padding: 2.5rem 1.5rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+}
+
+/* The two halves now sit inside one raised card rather than filling
+   the window edge to edge, matching the landing page treatment. */
+/* Explicit widths rather than flex:1 1 0. With both halves growable and
+   the panel capped by max-width, the leftover space was distributed
+   BETWEEN them, opening a gap down the middle of what should read as a
+   single card. Fixed bases leave nothing to redistribute. */
+.auth-container > .auth-panel,
+.auth-container > .auth-card {
+    min-height: 560px;
+    margin: 0;
+}
+.auth-container > .auth-panel {
+    flex: 0 0 480px;
+    max-width: 480px;
+    border-radius: 22px 0 0 22px;
+}
+.auth-container > .auth-card {
+    flex: 0 0 520px;
+}
+.auth-container > .auth-card {
+    max-width: 520px;
+    background: #1e2438;
+    border-radius: 0 22px 22px 0;
+    box-shadow: 0 30px 80px rgba(36, 32, 84, .18);
+    padding: 3rem 2.8rem;
+    color: #e7e9f5;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.auth-card h2 { color: #fff; font-size: 1.9rem; letter-spacing: -.02em; }
+.auth-card .subhead,
+.auth-card .subtitle { color: #98a0c0; }
+.auth-card .auth-header { border-bottom-color: rgba(255, 255, 255, .1); }
+.auth-card .auth-header .subtitle { color: #98a0c0; }
+
+.auth-card .input-group input {
+    background: #262d45;
+    border-color: #343c5a;
+    color: #fff;
+}
+.auth-card .input-group input::placeholder { color: #8189ab; }
+.auth-card .input-group input:focus {
+    border-color: #6c5ce7;
+    box-shadow: 0 0 0 3px rgba(108, 92, 231, .25);
+}
+.auth-card .input-group i { color: #8189ab; }
+
+.auth-card .btn-primary {
+    background: linear-gradient(135deg, #7c6bf0, #6c5ce7) !important;
+    border-color: transparent !important;
+    box-shadow: 0 10px 26px rgba(108, 92, 231, .32);
+}
+.auth-card .btn-primary:hover { background: linear-gradient(135deg, #6c5ce7, #5546c9) !important; }
+
+.auth-card .auth-footer { border-top-color: rgba(255, 255, 255, .1); }
+.auth-card .auth-footer a { color: #a99bf5; }
+
+.auth-back {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    margin-bottom: 1.4rem;
+    font-size: .82rem;
+    font-weight: 600;
+    color: #98a0c0;
+    text-decoration: none;
+}
+.auth-back:hover { color: #fff; }
+
+.auth-return {
+    margin: .9rem 0 0;
+    text-align: center;
+    font-size: .78rem;
+    color: #8189ab;
+}
+.auth-return a { color: #a99bf5; font-weight: 600; }
+
+/* The panel already carries a copyright, so the floating one is not
+   needed while the split layout is on screen */
+.auth-container .auth-copyright { display: none; }
+
+@media (max-width: 860px) {
+    .auth-container > .auth-panel,
+    .auth-container > .auth-card { flex: 1 1 auto; min-height: 0; }
+    .auth-container > .auth-card {
+        border-radius: 22px;
+        max-width: 460px;
+        min-height: 0;
+        padding: 2.2rem 1.6rem;
+    }
+    .auth-container .auth-copyright { display: block; }
+}
+
+/* =====================================================================
+   Sign-in entrance
+   ---------------------------------------------------------------------
+   The two halves slide in from opposite edges and meet in the middle,
+   which reads as the card assembling rather than just appearing. Short
+   (about a third of a second) so it never delays someone who is just
+   trying to log in.
+   ===================================================================== */
+@keyframes authSlideLeft {
+    from { opacity: 0; transform: translateX(-38px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes authSlideRight {
+    from { opacity: 0; transform: translateX(38px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes authRise {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.auth-container > .auth-panel {
+    animation: authSlideLeft .42s cubic-bezier(.22, .68, .36, 1) both;
+}
+.auth-container > .auth-card {
+    animation: authSlideRight .42s cubic-bezier(.22, .68, .36, 1) both;
+}
+
+/* The form contents follow the card in, staggered, so the eye lands on
+   the heading before the fields */
+.auth-card > *,
+.auth-card form > * {
+    animation: authRise .38s ease both;
+}
+.auth-card > *:nth-child(1)      { animation-delay: .16s; }
+.auth-card > *:nth-child(2)      { animation-delay: .20s; }
+.auth-card > *:nth-child(3)      { animation-delay: .24s; }
+.auth-card > *:nth-child(4)      { animation-delay: .28s; }
+.auth-card form > *:nth-child(1) { animation-delay: .30s; }
+.auth-card form > *:nth-child(2) { animation-delay: .34s; }
+.auth-card form > *:nth-child(3) { animation-delay: .38s; }
+.auth-card form > *:nth-child(4) { animation-delay: .42s; }
+
+/* Leaving: the card drops back the way it came before the browser
+   navigates to the dashboard */
+body.auth-leaving .auth-container > .auth-panel { animation: authSlideLeft  .3s ease-in reverse both; }
+body.auth-leaving .auth-container > .auth-card  { animation: authSlideRight .3s ease-in reverse both; }
+
+/* ---- submit state ---- */
+.auth-card .btn-primary.is-busy {
+    pointer-events: none;
+    opacity: .85;
+}
+.auth-card .btn-primary .spin {
+    display: inline-block;
+    width: 15px;
+    height: 15px;
+    border: 2px solid rgba(255, 255, 255, .35);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: authSpin .65s linear infinite;
+}
+@keyframes authSpin { to { transform: rotate(360deg); } }
+
+/* Anyone who has asked their system to reduce motion gets none of it.
+   The pages must still be fully usable, so opacity is forced back on
+   rather than left at the animation's starting value. */
+@media (prefers-reduced-motion: reduce) {
+    .auth-container > .auth-panel,
+    .auth-container > .auth-card,
+    .auth-card > *,
+    .auth-card form > * {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+    }
+}
+
+/* =====================================================================
+   Review trail button and probation controls
+   ===================================================================== */
+.flow-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    width: auto;
+    padding: .38rem .8rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--ink-soft);
+    font-family: inherit;
+    font-size: .76rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+}
+.flow-btn:hover { background: var(--surface-alt); }
+.flow-btn i { font-size: .72rem; transition: transform .18s ease; }
+.flow-btn.open i { transform: rotate(90deg); }
+
+.claim-review-btn { margin-top: .7rem; }
+.flow-wrap {
+    margin-top: .8rem;
+    padding: .95rem 1.1rem;
+    background: var(--surface-alt);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+}
+
+/* ---- probation ---- */
+.prob-panel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding: 1rem 1.2rem;
+    margin-bottom: 1.2rem;
+    background: var(--surface-alt);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+}
+.prob-panel-copy strong { display: block; font-size: .95rem; color: var(--ink); }
+.prob-panel-copy span {
+    display: block;
+    margin-top: .2rem;
+    max-width: 68ch;
+    font-size: .79rem;
+    line-height: 1.5;
+    color: var(--muted);
+}
+.prob-panel-copy em { color: #2fa668; font-style: normal; font-weight: 700; }
+.prob-panel-form { display: flex; align-items: center; gap: .5rem; }
+.prob-panel-form label { font-size: .76rem; font-weight: 700; color: var(--muted); }
+.prob-panel-form input { width: 86px; padding: .45rem .6rem; }
+.prob-panel-form .btn { width: auto; }
+
+.prob-note {
+    display: block;
+    margin-top: .3rem;
+    font-size: .7rem;
+    color: var(--muted);
+    white-space: normal;
+}
+.prob-note.due { color: #b07d22; font-weight: 700; }
+
+.prob-form { margin-top: .35rem; }
+.prob-btn {
+    padding: .22rem .6rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--ink-soft);
+    font-family: inherit;
+    font-size: .68rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+.prob-btn:hover { background: #e8ede3; color: #5f6f52; border-color: #cbd6c2; }
+
+@media (max-width: 720px) {
+    .prob-panel { flex-direction: column; align-items: flex-start; }
+}
+
+/* =====================================================================
+   Sidebar: keep the logo fixed while the menu scrolls
+   ---------------------------------------------------------------------
+   The rail was one scrolling box holding the logo, the menu and the
+   user card. Opening a group made the menu taller than the viewport,
+   which squeezed and clipped the logo at the top. Making the rail a
+   flex column lets the header and user card hold their size while only
+   the menu scrolls.
+   ===================================================================== */
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    overflow-y: hidden;        /* the menu scrolls, not the whole rail */
+}
+
+.sidebar > .sidebar-header,
+.sidebar > .sidebar-sub,
+.sidebar > .sidebar-user-card {
+    flex: 0 0 auto;
+}
+
+.sidebar > .sidebar-menu {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    overflow-x: hidden;
+    min-height: 0;             /* without this a flex child refuses to shrink */
+    margin-right: -.35rem;     /* keeps the scrollbar off the menu text */
+    padding-right: .35rem;
+}
+
+/* The logo must never be compressed to make room for a long menu */
+.sidebar .sidebar-header .sidebar-logo,
+.sidebar .sidebar-header .sidebar-logo img {
+    flex: 0 0 auto;
+    height: auto;
+}
+
+/* A restrained scrollbar, so a long menu does not put a heavy bar
+   down the middle of the navigation */
+.sidebar > .sidebar-menu::-webkit-scrollbar { width: 6px; }
+.sidebar > .sidebar-menu::-webkit-scrollbar-track { background: transparent; }
+.sidebar > .sidebar-menu::-webkit-scrollbar-thumb {
+    background: rgba(125, 125, 125, .3);
+    border-radius: 999px;
+}
+.sidebar > .sidebar-menu { scrollbar-width: thin; }
+
+/* =====================================================================
+   PHONES AND TABLETS - single source of truth for the shell
+   ---------------------------------------------------------------------
+   Several earlier blocks each had their own idea of the sidebar on a
+   small screen: one made it a static full-width strip, another a
+   200px column, another a fixed drawer. They overlapped, so the rail
+   ended up half-open and the content squeezed into a narrow column.
+   This block is last in the file and settles it: one off-canvas
+   drawer that slides OVER the page and never resizes it.
+   ===================================================================== */
+@media (max-width: 1024px) {
+
+    /* ---- the page never moves ---- */
+    .app-container {
+        display: block !important;
+        width: 100% !important;
+        min-height: 100vh;
+    }
+    .main-content {
+        margin-left: 0 !important;
+        width: 100% !important;
+        max-width: none !important;
+        padding: calc(.9rem + var(--topbar-h)) 1rem calc(1rem + var(--footbar-h)) !important;
+    }
+
+    /* The bars span the full width once the rail is off-canvas */
+    .app-topbar,
+    .app-footerbar { left: 0 !important; }
+    .app-topbar { padding-left: 3.4rem !important; }
+    .app-topbar-left span { display: none; }
+
+    /* Desktop collapse has no meaning here, and its stored state must
+       not leak in and shift the layout */
+    .sidebar-toggle { display: none !important; }
+    body.sidebar-hidden .sidebar { margin-left: 0 !important; }
+
+    /* ---- the drawer ---- */
+    .sidebar {
+        position: fixed !important;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: 84% !important;
+        max-width: 300px !important;
+        height: 100% !important;
+        flex: none !important;
+        margin: 0 !important;
+        border-radius: 0 !important;
+        transform: translateX(-105%);   /* matches the !important rule above so there is one value */
+        transition: transform .24s ease !important;
+        z-index: 120 !important;
+        box-shadow: 0 0 40px rgba(0, 0, 0, .28);
+        display: flex !important;
+        flex-direction: column !important;
+        overflow: hidden !important;
+    }
+    body.mobile-sidebar-open .sidebar { transform: translateX(0) !important; }
+
+    /* Header pinned, menu scrolls - same as desktop, so a long menu
+       never squashes the logo */
+    .sidebar > .sidebar-header,
+    .sidebar > .sidebar-sub,
+    .sidebar > .sidebar-user-card { flex: 0 0 auto !important; }
+    .sidebar > .sidebar-menu {
+        flex: 1 1 auto !important;
+        overflow-y: auto !important;
+        min-height: 0 !important;
+    }
+
+    /* ---- scrim ---- */
+    .mobile-sidebar-overlay {
+        display: block !important;
+        position: fixed;
+        inset: 0;
+        background: rgba(12, 18, 32, .5);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity .24s ease;
+        z-index: 110;
+    }
+    body.mobile-sidebar-open .mobile-sidebar-overlay {
+        opacity: 1;
+        pointer-events: auto;
+    }
+    /* Stops the page scrolling behind the open drawer */
+    body.mobile-sidebar-open { overflow: hidden; }
+
+    /* ---- the button that opens it ---- */
+    .mobile-menu-btn {
+        display: flex !important;
+        position: fixed;
+        top: 7px;
+        left: 8px;
+        width: 40px;
+        height: 40px;
+        align-items: center;
+        justify-content: center;
+        border-radius: 11px;
+        z-index: 130;
+    }
+    .mobile-sidebar-close {
+        display: flex !important;
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        width: 34px;
+        height: 34px;
+        align-items: center;
+        justify-content: center;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        z-index: 2;
+    }
+
+    /* Labels must be visible. An older block turned the rail into a
+       60px icon-only strip and hid these; stated explicitly here so a
+       drawer can never end up as unlabelled icons again. */
+    .sidebar-menu a span,
+    .nav-group-toggle span {
+        display: inline !important;
+        flex: 1;
+    }
+    .sidebar-menu a {
+        justify-content: flex-start !important;
+        padding: .7rem .9rem !important;
+        gap: .75rem;
+    }
+    .nav-sub a { padding-left: 2.6rem !important; }
+    .sidebar-menu a i,
+    .nav-group-toggle i:first-child { width: 18px; text-align: center; flex: 0 0 18px; }
+    .sidebar-header h2,
+    .sidebar-header .sidebar-sub { display: block; }
+    .sidebar-logo img { max-width: 190px !important; max-height: 52px; }
+
+    /* Comfortable tap targets - 44px is the usual minimum */
+    .sidebar-menu a,
+    .nav-group-toggle { min-height: 44px; }
+}
+
+@media (max-width: 600px) {
+    .main-content {
+        padding: calc(.8rem + var(--topbar-h)) .75rem calc(1rem + var(--footbar-h)) !important;
+    }
+    .app-topbar { font-size: .74rem; }
+    /* Two bars plus a date is too much for a narrow screen */
+    .app-topbar-right #kl-date { display: none; }
+    .app-footerbar { font-size: .66rem; padding: 0 .75rem; }
+    .app-footerbar-right { display: none; }
+    .stats-grid, .dashboard-grid { grid-template-columns: 1fr; }
+}

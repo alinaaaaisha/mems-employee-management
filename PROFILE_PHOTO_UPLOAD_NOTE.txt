@@ -1,0 +1,19 @@
+PROFILE PHOTO UPLOAD — FINAL
+
+All logged-in MEMS roles can upload/replace their own profile photo:
+- Staff
+- HOD
+- Manager
+- Admin / HR
+- Director
+
+MEMS application limit: 25 MB per profile photo.
+Accepted formats: JPG, PNG, WEBP.
+
+If XAMPP still rejects a file above its PHP upload limit, update php.ini:
+upload_max_filesize = 30M
+post_max_size = 32M
+
+Then restart Apache.
+
+No SQL change is required if users.profile_photo already exists.
